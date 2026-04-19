@@ -3,6 +3,11 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --cursor-default: url("/pointer/default.svg") 8 8, auto;
+  --cursor-pointer: url("/pointer/pointer.svg") 8 8, pointer;
+  --cursor-active: url("/pointer/active.svg") 8 8, pointer;
+  --cursor-grab: url("/pointer/grab.svg") 8 8, grab;
+  --cursor-special: url("/pointer/special.svg") 8 8, pointer;
 }
 
 @theme inline {
@@ -23,4 +28,50 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  cursor: var(--cursor-default);
+}
+
+a,
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+label[for],
+summary,
+select {
+  cursor: var(--cursor-pointer);
+}
+
+a:active,
+button:active,
+[role="button"]:active,
+input[type="button"]:active,
+input[type="submit"]:active,
+input[type="reset"]:active,
+label[for]:active,
+summary:active,
+select:active {
+  cursor: var(--cursor-active);
+}
+
+[data-cursor="grab"],
+[data-grab],
+[data-grab="true"] {
+  cursor: var(--cursor-grab);
+}
+
+[data-cursor="logo"]:hover {
+  cursor: var(--cursor-special);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+input[type="password"],
+input[type="tel"],
+input[type="url"],
+input[type="number"],
+textarea {
+  cursor: text;
 }
