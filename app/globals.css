@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "PP Editorial New";
+  src: url("/fonts/PPEditorialNew-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PP Editorial New";
+  src: url("/fonts/PPEditorialNew-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -8,6 +24,14 @@
   --cursor-active: url("/pointer/active.svg") 8 8, pointer;
   --cursor-grab: url("/pointer/grab.svg") 8 8, grab;
   --cursor-special: url("/pointer/special.svg") 8 8, pointer;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
 }
 
 @theme inline {
@@ -25,12 +49,8 @@
 }
 
 body {
-  background-image: url("/noise.svg"), url("/bg.avif");
-  background-position: center, center;
-  background-repeat: no-repeat, no-repeat;
-  background-size: cover, cover;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "PP Editorial New", serif;
   cursor: var(--cursor-default);
 }
 
